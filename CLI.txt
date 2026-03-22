@@ -1,0 +1,32 @@
+#!/bin/bash
+
+echo "Updating system..."
+sudo apt update -y
+
+echo "Installing dependencies..."
+sudo apt install -y unzip curl
+
+echo "Downloading AWS CLI..."
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+
+echo "Unzipping package..."
+unzip awscliv2.zip
+
+echo "Installing AWS CLI..."
+sudo ./aws/install
+
+echo "Verifying installation..."
+aws --version
+
+read -p "Introduce tu Access Key ID: " ACCESS_KEY
+read -sp "Introduce tu Secret Access Key: " SECRET_KEY
+read -p "Introduce la Región (ej. us-east-1): " REGION
+read -p "Formato de salida (ej. json): " OUTPUT_FORMAT
+
+aws configure set aws_access_key_id "$ACCESS_KEY"
+aws configure set aws_secret_access_key "$SECRET_KEY"
+aws configure set default.region "$REGION"
+aws configure set default.output "$OUTPUT_FORMAT"
+
+echo "Verifying identity..."
+aws sts get-caller-identity
